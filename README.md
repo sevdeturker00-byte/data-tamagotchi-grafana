@@ -3,6 +3,8 @@
 > **MIS 233.01 Advanced Web Development — Final Project**
 > **Boğaziçi University · Fall 2026**
 > **Author:** Fatıma Sevde Türker (Student ID: `2024502066`) · *Individual Project*
+> **Demo Video (YouTube):** https://youtu.be/r7MmZ-H_s0E
+> **Public Repository:** https://github.com/sevdeturker00-byte/data-tamagotchi-grafana
 
 ---
 
@@ -114,6 +116,8 @@ Per the assignment instructions (*"If you think you deserve a bonus, please indi
 | **Tests (+1 pt)** | Implemented | Jest unit & component test suites covering the AI engine (`homeostasisEngine.test.ts`), Data Source CSV/JSON/DataFrame logic (`datasource.test.ts`), and React panel rendering/interactivity (`TamagotchiPanel.test.tsx`). |
 | **Good Code (1–3 pts)** | Implemented | Strict TypeScript monorepo, modular architecture, zero duplicated Webpack configs, clean separation between domain AI math, data ingestion, and UI components. |
 | **Documentation & Dashboard JSON (+1 pt + 10%)** | Implemented | Full README with mathematical documentation, Docker & Windows setup instructions, provisioned Showcase Dashboard JSON (`provisioning/dashboards/data-tamagotchi-showcase.json`), and demo script. |
+| **GitHub Public Repository (+1 pt)** | Implemented | Published at https://github.com/sevdeturker00-byte/data-tamagotchi-grafana |
+| **YouTube Demo Video (+1 pt)** | Implemented | Published at https://youtu.be/r7MmZ-H_s0E |
 
 ---
 

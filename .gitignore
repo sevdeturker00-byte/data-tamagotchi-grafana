@@ -5,6 +5,7 @@ npm-debug.log*
 # Local Grafana runtime binary & data (not committed to git)
 .grafana-runtime/
 dist-plugins/
+moodle-submission/
 
 # Build outputs (uncomment if you prefer committing dist for zero-build grading)
 # plugins/*/dist/
