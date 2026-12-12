@@ -349,8 +349,8 @@ export const TamagotchiPanel: React.FC<PanelProps<TamagotchiPanelOptions>> = ({
               {!isMediumWide && (
                 <span style={{ opacity: 0.72 }}>
                   {options.enableAi ?? true
-                    ? `AI Active (${analysis.effectiveSensitivity}x) · Entropy ${analysis.entropy.shannonEntropy}b`
-                    : 'Static Threshold Mode'}
+                    ? `AI on · Sensitivity ${analysis.effectiveSensitivity}x`
+                    : 'Threshold mode'}
                 </span>
               )}
               <div style={{ display: 'flex', gap: '5px', marginLeft: isMediumWide ? 'auto' : undefined }}>
@@ -358,7 +358,7 @@ export const TamagotchiPanel: React.FC<PanelProps<TamagotchiPanelOptions>> = ({
                   type="button"
                   className="tg-action-btn"
                   onClick={() => handleTeach('normal')}
-                  title="Teach AI that this behavior is normal (Active Learning)"
+                  title="Mark this pattern as normal so the pet calms down"
                   style={{
                     background: 'rgba(52, 211, 153, 0.14)',
                     color: '#34D399',
@@ -370,13 +370,13 @@ export const TamagotchiPanel: React.FC<PanelProps<TamagotchiPanelOptions>> = ({
                     cursor: 'pointer',
                   }}
                 >
-                  ✓ Teach Normal
+                  ✓ Looks Normal
                 </button>
                 <button
                   type="button"
                   className="tg-action-btn"
                   onClick={() => handleTeach('anomaly')}
-                  title="Teach AI to flag this pattern earlier as an anomaly"
+                  title="Mark this pattern as unusual so the pet alerts earlier"
                   style={{
                     background: 'rgba(192, 132, 252, 0.15)',
                     color: '#C084FC',
@@ -388,7 +388,7 @@ export const TamagotchiPanel: React.FC<PanelProps<TamagotchiPanelOptions>> = ({
                     cursor: 'pointer',
                   }}
                 >
-                  ⚡ Flag Anomaly
+                  ⚡ Mark Unusual
                 </button>
               </div>
             </div>
@@ -413,7 +413,7 @@ export const TamagotchiPanel: React.FC<PanelProps<TamagotchiPanelOptions>> = ({
         }}
       >
         <span style={{ fontWeight: 600, color: palette.primary }}>
-          Developed by Fatıma Sevde Türker (2024502066)
+          Developed by Fatıma Sevde Türker · 2024502066
         </span>
         <span style={{ opacity: 0.72, whiteSpace: 'nowrap' }}>MIS 233 · Fall 2026</span>
       </div>

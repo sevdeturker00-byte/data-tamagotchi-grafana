@@ -123,12 +123,12 @@ export const MiniSparkline: React.FC<Props> = ({
         }}
       >
         <span>
-          LIVE STREAM {enableAi && forecastCount > 0 ? '+ AI HOLT FORECAST' : ''}
+          {enableAi && forecastCount > 0 ? 'LIVE TREND & FORECAST' : 'LIVE TREND'}
         </span>
         {hoveredPoint ? (
           <span style={{ color: moodColor, fontWeight: 600 }}>
             {new Date(hoveredPoint.timestamp).toLocaleTimeString()} · {hoveredPoint.value.toFixed(1)}
-            {unit} {hoveredSample ? `(${hoveredSample.mood})` : ''}
+            {unit} {hoveredSample ? `· ${hoveredSample.mood}` : ''}
           </span>
         ) : (
           <span>

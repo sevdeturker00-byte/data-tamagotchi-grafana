@@ -200,9 +200,9 @@ export function analyzeTelemetryStream(
     logits.calm -= 3.5;
     reasons.push({
       factor: 'threshold',
-      label: 'Crisis Threshold Breached',
+      label: 'Crisis Limit Exceeded',
       score: 1.0,
-      detail: `Latest value (${latest.toFixed(1)}) exceeded crisis limit (${adjustedCrisis.toFixed(1)}).`,
+      detail: `Current value ${latest.toFixed(1)} is over the crisis limit of ${adjustedCrisis.toFixed(1)}.`,
       severity: 'critical',
     });
   } else if (latest >= adjustedStress) {
@@ -210,9 +210,9 @@ export function analyzeTelemetryStream(
     logits.calm -= 2.2;
     reasons.push({
       factor: 'threshold',
-      label: 'Stress Threshold Exceeded',
+      label: 'Stress Limit Exceeded',
       score: 0.78,
-      detail: `Latest value (${latest.toFixed(1)}) is above stress threshold (${adjustedStress.toFixed(1)}).`,
+      detail: `Current value ${latest.toFixed(1)} went above the stress limit of ${adjustedStress.toFixed(1)}.`,
       severity: 'warn',
     });
   }
@@ -223,9 +223,9 @@ export function analyzeTelemetryStream(
     logits.calm -= 2.0;
     reasons.push({
       factor: 'entropy',
-      label: 'Sensor Stagnation / Flatline',
+      label: 'Flatline Detected',
       score: 0.85,
-      detail: `Shannon entropy dropped to ${entropy.shannonEntropy} bits across ${entropy.flatStreak} consecutive flat samples.`,
+      detail: `Value stayed flat for ${entropy.flatStreak} ticks in a row with entropy ${entropy.shannonEntropy}.`,
       severity: 'warn',
     });
   }
@@ -237,9 +237,9 @@ export function analyzeTelemetryStream(
       logits.calm -= 2.5;
       reasons.push({
         factor: 'zscore',
-        label: 'Statistical Spike Detected',
+        label: 'Sudden Spike',
         score: Number(zNorm.toFixed(2)),
-        detail: `Online Welford Z-score reached ${lastSnap.zScore >= 0 ? '+' : ''}${lastSnap.zScore.toFixed(2)}σ vs learned mean ${lastSnap.mean.toFixed(1)}.`,
+        detail: `Value jumped ${lastSnap.zScore >= 0 ? '+' : ''}${lastSnap.zScore.toFixed(2)}σ away from the running average of ${lastSnap.mean.toFixed(1)}.`,
         severity: Math.abs(lastSnap.zScore) > zCutoff * 1.4 ? 'critical' : 'warn',
       });
     }
@@ -256,9 +256,9 @@ export function analyzeTelemetryStream(
       logits.calm -= 1.6;
       reasons.push({
         factor: 'drift',
-        label: `Concept Drift (${drift.direction === 'up' ? 'Upward' : 'Downward'})`,
+        label: drift.direction === 'up' ? 'Upward Drift' : 'Downward Drift',
         score: Number(Math.min(1, drift.magnitude * 0.6).toFixed(2)),
-        detail: `CUSUM statistic (${Math.max(drift.cusumPos, drift.cusumNeg).toFixed(1)}) crossed boundary (${drift.threshold.toFixed(1)}), indicating a regime shift.`,
+        detail: `CUSUM score reached ${Math.max(drift.cusumPos, drift.cusumNeg).toFixed(1)}, signaling a steady shift in the baseline.`,
         severity: 'warn',
       });
     }
@@ -269,9 +269,9 @@ export function analyzeTelemetryStream(
       logits.calm -= 1.8;
       reasons.push({
         factor: 'forecast',
-        label: 'Proactive Crisis Forecast',
+        label: 'Heading Toward Crisis',
         score: 0.88,
-        detail: `Holt linear trend (+${forecast.slope}/step) predicts crisis breach in ~${forecast.estimatedSecondsToCrisis}s (${forecast.stepsToCrisis} steps).`,
+        detail: `Current slope +${forecast.slope}/tick may reach crisis in about ${forecast.estimatedSecondsToCrisis}s.`,
         severity: 'critical',
       });
     } else if (forecast.stepsToStress !== null && latest < adjustedStress) {
@@ -279,9 +279,9 @@ export function analyzeTelemetryStream(
       logits.calm -= 1.4;
       reasons.push({
         factor: 'forecast',
-        label: 'Proactive Stress Warning',
+        label: 'Heading Toward Stress',
         score: 0.64,
-        detail: `Holt forecast predicts stress threshold in ~${forecast.estimatedSecondsToStress}s (${forecast.stepsToStress} steps).`,
+        detail: `At this rate, the metric could hit stress in about ${forecast.estimatedSecondsToStress}s.`,
         severity: 'warn',
       });
     }
@@ -289,9 +289,9 @@ export function analyzeTelemetryStream(
     if (feedback.normalConfirmations > 0 || feedback.anomalyConfirmations > 0) {
       reasons.push({
         factor: 'feedback',
-        label: 'Human-in-the-Loop Adaptation',
+        label: 'User Feedback Applied',
         score: 0.3,
-        detail: `Active learning tuned sensitivity to ${effectiveSensitivity}x (${feedback.normalConfirmations} normal, ${feedback.anomalyConfirmations} anomaly votes).`,
+        detail: `Sensitivity adjusted to ${effectiveSensitivity}x from ${feedback.normalConfirmations} normal and ${feedback.anomalyConfirmations} anomaly votes.`,
         severity: 'info',
       });
     }
@@ -300,9 +300,9 @@ export function analyzeTelemetryStream(
   if (reasons.length === 0) {
     reasons.push({
       factor: 'threshold',
-      label: 'Homeostasis Maintained',
+      label: 'All Normal',
       score: 0.1,
-      detail: `Signal (${latest.toFixed(1)}) is stable within learned normal range (${lastSnap.mean.toFixed(1)} ± ${lastSnap.std.toFixed(1)}).`,
+      detail: `Current value ${latest.toFixed(1)} sits comfortably near the average ${lastSnap.mean.toFixed(1)}.`,
       severity: 'info',
     });
   }
@@ -392,29 +392,27 @@ function generateThoughtBubble(
 ): string {
   switch (mood) {
     case 'crisis':
-      return `CRISIS! Value ${latest.toFixed(1)} breached critical threshold — immediate attention needed!`;
+      return `Critical load at ${latest.toFixed(1)} — needs attention right now!`;
     case 'anomaly':
-      return `Whoa! Unusual spike (${zScore >= 0 ? '+' : ''}${zScore.toFixed(1)}σ) deviates sharply from my learned baseline.`;
+      return `Unusual spike detected — ${zScore >= 0 ? '+' : ''}${zScore.toFixed(1)}σ away from normal.`;
     case 'stressed':
       if (enableAi && forecast.estimatedSecondsToCrisis !== null) {
-        return `Sweating! High load (${latest.toFixed(1)}) — AI forecasts crisis in ~${forecast.estimatedSecondsToCrisis}s.`;
+        return `Running hot at ${latest.toFixed(1)} — might hit crisis in ~${forecast.estimatedSecondsToCrisis}s.`;
       }
-      return `Getting hot here (${latest.toFixed(1)}) — running above stress comfort zone.`;
+      return `Getting warm at ${latest.toFixed(1)} — above the comfort zone.`;
     case 'sleeping':
-      return `Zzz... Telemetry flatlined for ${entropy.flatStreak} ticks (entropy ${entropy.shannonEntropy} bits). Sensor asleep?`;
+      return `Zzz... Same value for ${entropy.flatStreak} ticks. Is the sensor stuck?`;
     case 'curious':
       if (forecast.estimatedSecondsToStress !== null) {
-        return `Hmm... Rising trend (+${forecast.slope}/tick). AI predicts stress in ~${forecast.estimatedSecondsToStress}s.`;
+        return `Climbing steadily — could reach stress in ~${forecast.estimatedSecondsToStress}s.`;
       }
       if (drift.driftDetected) {
-        return `Noticing a ${drift.direction}ward regime shift (CUSUM ${Math.max(drift.cusumPos, drift.cusumNeg)}). Watching closely...`;
+        return `Noticing a steady ${drift.direction}ward shift in the data.`;
       }
-      return `Keeping an eye on subtle telemetry changes...`;
+      return `Watching a small change in the incoming numbers...`;
     case 'calm':
     default:
-      return enableAi
-        ? `Feeling great! Signal (${latest.toFixed(1)}) matches learned homeostasis.`
-        : `All calm (${latest.toFixed(1)}). Thresholds look comfortable.`;
+      return `All good at ${latest.toFixed(1)} — everything looks steady.`;
   }
 }
 

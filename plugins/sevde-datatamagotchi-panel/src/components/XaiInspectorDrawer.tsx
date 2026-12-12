@@ -37,10 +37,10 @@ export const XaiInspectorDrawer: React.FC<Props> = ({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <div style={{ fontSize: '13px', fontWeight: 700, color: '#38BDF8' }}>
-            Explainable AI Brain (100% Client-Side)
+            How the AI Decides
           </div>
           <div style={{ fontSize: '10px', opacity: 0.7 }}>
-            Welford Online Stats · CUSUM Drift · Holt Forecasting · Shannon Entropy · HITL Active Learning
+            Runs locally in the browser · Z-score, CUSUM drift, Holt forecast and entropy
           </div>
         </div>
         <button
@@ -70,7 +70,7 @@ export const XaiInspectorDrawer: React.FC<Props> = ({
         }}
       >
         <div style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', opacity: 0.75, marginBottom: '6px' }}>
-          Calibrated Affective State Probabilities
+          Mood Confidence
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px 12px' }}>
           {MOOD_ORDER.map((m) => {
@@ -96,7 +96,7 @@ export const XaiInspectorDrawer: React.FC<Props> = ({
       {/* XAI Factor Attribution Cards */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
         <div style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', opacity: 0.75 }}>
-          Top XAI Drivers {enableAi ? '' : '(AI Brain Disabled — Static Thresholds Only)'}
+          {enableAi ? 'Why This Mood' : 'Static Threshold Mode'}
         </div>
         {analysis.reasons.map((r, idx) => {
           const borderColor =

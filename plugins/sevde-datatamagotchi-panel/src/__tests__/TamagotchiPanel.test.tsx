@@ -63,8 +63,8 @@ describe('TamagotchiPanel Component', () => {
       root.render(<TamagotchiPanel {...props} />);
     });
 
-    expect(container.textContent).toContain('Developed by Fatıma Sevde Türker (2024502066)');
-    expect(container.textContent).toContain('HOMEOSTASIS');
+    expect(container.textContent).toContain('Developed by Fatıma Sevde Türker · 2024502066');
+    expect(container.textContent).toContain('CALM');
     expect(container.textContent).toContain('Bosphorus Bot');
 
     act(() => root.unmount());
@@ -97,8 +97,8 @@ describe('TamagotchiPanel Component', () => {
       aiBtn?.click();
     });
 
-    expect(container.textContent).toContain('Explainable AI Brain (100% Client-Side)');
-    expect(container.textContent).toContain('Calibrated Affective State Probabilities');
+    expect(container.textContent).toContain('How the AI Decides');
+    expect(container.textContent).toContain('Mood Confidence');
     act(() => root.unmount());
   });
 });

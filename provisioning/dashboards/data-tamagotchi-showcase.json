@@ -1,7 +1,7 @@
 {
   "uid": "data-tamagotchi-showcase",
-  "title": "Data Tamagotchi — Affective Observability Showcase (Fatıma Sevde Türker)",
-  "description": "MIS 233.01 Advanced Web Development Final Project — Boğaziçi University, Fall 2026",
+  "title": "Data Tamagotchi Dashboard",
+  "description": "MIS 233.01 Final Project by Fatıma Sevde Türker, Fall 2026",
   "tags": ["tamagotchi", "mis233", "ai", "websocket", "grafana-plugin"],
   "timezone": "browser",
   "schemaVersion": 40,
@@ -16,7 +16,7 @@
     {
       "id": 1,
       "type": "sevde-datatamagotchi-panel",
-      "title": "Live WebSocket Companion (Auto-Cycling Showcase)",
+      "title": "Live CPU Monitor",
       "gridPos": { "h": 11, "w": 14, "x": 0, "y": 0 },
       "datasource": {
         "type": "sevde-datatamagotchi-datasource",
@@ -52,14 +52,14 @@
     {
       "id": 2,
       "type": "sevde-datatamagotchi-vitals-panel",
-      "title": "Companion Vitals & AI Anomaly Timeline (Additional Panel)",
+      "title": "Mood & Anomaly History",
       "gridPos": { "h": 11, "w": 10, "x": 14, "y": 0 },
       "datasource": {
         "type": "sevde-datatamagotchi-datasource",
         "uid": "tamagotchi-ds-uid"
       },
       "options": {
-        "titleLabel": "Live Affective Vitals & AI Anomaly Timeline",
+        "titleLabel": "Live Mood & Anomaly History",
         "stressThreshold": 70,
         "crisisThreshold": 90,
         "stagnationWindow": 8,
@@ -82,7 +82,7 @@
     {
       "id": 3,
       "type": "sevde-datatamagotchi-panel",
-      "title": "REST JSON — Concept Drift & Proactive AI Forecast",
+      "title": "Memory Usage · Drift Watch",
       "gridPos": { "h": 9, "w": 8, "x": 0, "y": 11 },
       "datasource": {
         "type": "sevde-datatamagotchi-datasource",
@@ -118,7 +118,7 @@
     {
       "id": 4,
       "type": "sevde-datatamagotchi-panel",
-      "title": "REST CSV — Sudden Spike Sentinel",
+      "title": "API Latency · Spike Watch",
       "gridPos": { "h": 9, "w": 8, "x": 8, "y": 11 },
       "datasource": {
         "type": "sevde-datatamagotchi-datasource",
@@ -154,7 +154,7 @@
     {
       "id": 5,
       "type": "sevde-datatamagotchi-panel",
-      "title": "Built-in Simulator — Flatline Sleep (Shannon Entropy)",
+      "title": "Sensor Feed · Flatline Check",
       "gridPos": { "h": 9, "w": 8, "x": 16, "y": 11 },
       "datasource": {
         "type": "sevde-datatamagotchi-datasource",
@@ -190,7 +190,7 @@
     {
       "id": 6,
       "type": "timeseries",
-      "title": "Native Grafana Time Series (via Custom WebSocket Data Source)",
+      "title": "CPU Load · Time Series",
       "gridPos": { "h": 7, "w": 14, "x": 0, "y": 20 },
       "datasource": {
         "type": "sevde-datatamagotchi-datasource",
@@ -212,7 +212,7 @@
     {
       "id": 7,
       "type": "table",
-      "title": "Native Grafana Table View (via Custom REST CSV Data Source)",
+      "title": "Telemetry Log · Table",
       "gridPos": { "h": 7, "w": 10, "x": 14, "y": 20 },
       "datasource": {
         "type": "sevde-datatamagotchi-datasource",

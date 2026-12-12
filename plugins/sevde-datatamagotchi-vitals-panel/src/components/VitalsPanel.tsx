@@ -100,17 +100,17 @@ export const VitalsPanel: React.FC<PanelProps<VitalsPanelOptions>> = ({ options,
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
         <div style={{ fontWeight: 700, fontSize: '13px', color: '#A78BFA' }}>
-          {options.titleLabel || 'Affective Vitals & AI Anomaly Timeline'}
+          {options.titleLabel || 'Mood & Anomaly History'}
         </div>
         <div style={{ fontSize: '11px', opacity: 0.85 }}>
           {hovered ? (
             <span style={{ color: MOOD_COLORS[hovered.mood], fontWeight: 600 }}>
               {new Date(hovered.timestamp).toLocaleTimeString()} · {hovered.value}
-              {options.unit || '%'} · {MOOD_LABELS[hovered.mood]} (AI score {Math.round(hovered.anomalyScore * 100)}%)
+              {options.unit || '%'} · {MOOD_LABELS[hovered.mood]} · score {Math.round(hovered.anomalyScore * 100)}%
             </span>
           ) : (
             <span>
-              Samples: <strong>{history.length}</strong> · Vitality: <strong>{analysis.healthScore}/100</strong>
+              Samples: <strong>{history.length}</strong> · Health: <strong>{analysis.healthScore}/100</strong>
             </span>
           )}
         </div>
@@ -119,7 +119,7 @@ export const VitalsPanel: React.FC<PanelProps<VitalsPanelOptions>> = ({ options,
       {/* Mood Ribbon Timeline */}
       <div>
         <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.06em', opacity: 0.7, marginBottom: '4px' }}>
-          Mood State Ribbon (Hover to Inspect)
+          Mood Timeline
         </div>
         <div
           style={{
@@ -158,7 +158,7 @@ export const VitalsPanel: React.FC<PanelProps<VitalsPanelOptions>> = ({ options,
       {/* AI Anomaly Score Area Chart */}
       <div style={{ flex: 1, minHeight: '54px', display: 'flex', flexDirection: 'column' }}>
         <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.06em', opacity: 0.7, marginBottom: '3px' }}>
-          Online AI Anomaly Intensity (0–100%)
+          Anomaly Score Over Time
         </div>
         <div
           style={{
@@ -226,12 +226,12 @@ export const VitalsPanel: React.FC<PanelProps<VitalsPanelOptions>> = ({ options,
         </div>
 
         <div style={{ display: 'flex', gap: '8px', opacity: 0.85 }}>
-          <span>CUSUM: {analysis.drift.driftDetected ? `Drift (${analysis.drift.direction})` : 'Stable'}</span>
+          <span>Drift: {analysis.drift.driftDetected ? (analysis.drift.direction === 'up' ? 'Rising' : 'Falling') : 'Steady'}</span>
           <span>·</span>
-          <span>Entropy: {analysis.entropy.shannonEntropy}b</span>
+          <span>Entropy: {analysis.entropy.shannonEntropy}</span>
           <span>·</span>
           <span>
-            Baseline: {analysis.onlineMean}±{analysis.onlineStd}
+            Avg: {analysis.onlineMean}±{analysis.onlineStd}
           </span>
         </div>
       </div>
@@ -249,9 +249,9 @@ export const VitalsPanel: React.FC<PanelProps<VitalsPanelOptions>> = ({ options,
         }}
       >
         <span style={{ fontWeight: 600, color: '#A78BFA' }}>
-          Developed by Fatıma Sevde Türker (2024502066)
+          Developed by Fatıma Sevde Türker · 2024502066
         </span>
-        <span style={{ opacity: 0.72 }}>Additional Companion Panel · MIS 233 Fall 2026</span>
+        <span style={{ opacity: 0.72 }}>MIS 233 · Fall 2026</span>
       </div>
     </div>
   );
