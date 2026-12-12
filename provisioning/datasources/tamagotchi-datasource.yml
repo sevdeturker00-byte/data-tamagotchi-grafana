@@ -1,0 +1,13 @@
+apiVersion: 1
+
+datasources:
+  - name: Data Tamagotchi Telemetry
+    type: sevde-datatamagotchi-datasource
+    uid: tamagotchi-ds-uid
+    access: proxy
+    isDefault: true
+    editable: true
+    jsonData:
+      wsUrl: ws://localhost:8765/ws
+      restUrl: http://localhost:8765/api/metrics
+      timeoutMs: 5000

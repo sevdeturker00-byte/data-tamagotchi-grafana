@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Local Grafana runtime binary & data (not committed to git)
+.grafana-runtime/
+dist-plugins/
+
+# Build outputs (uncomment if you prefer committing dist for zero-build grading)
+# plugins/*/dist/
+packages/*/dist/
+
+# Test & coverage
+coverage/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "Data Tamagotchi",
+  "id": "sevde-datatamagotchi-panel",
+  "info": {
+    "description": "Affective Observability Panel Plugin: a reactive SVG Data Tamagotchi powered by a 100% client-side Online Homeostasis AI engine (Welford, CUSUM, Holt Forecasting, Shannon Entropy, Human-in-the-Loop Active Learning) — Developed by Fatıma Sevde Türker (2024502066), Boğaziçi University MIS 233 Fall 2026",
+    "author": {
+      "name": "Fatıma Sevde Türker (2024502066)"
+    },
+    "keywords": ["tamagotchi", "panel", "ai", "anomaly", "svg", "observability", "mis233"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "version": "1.0.0",
+    "updated": "2026-12-12"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=10.0.0",
+    "plugins": []
+  }
+}

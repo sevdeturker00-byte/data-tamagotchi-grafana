@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "Data Tamagotchi Telemetry",
+  "id": "sevde-datatamagotchi-datasource",
+  "metrics": true,
+  "streaming": true,
+  "backend": false,
+  "alerting": false,
+  "info": {
+    "description": "Live WebSocket, REST JSON/CSV, and Scenario Telemetry Data Source for Data Tamagotchi — Developed by Fatıma Sevde Türker (2024502066), Boğaziçi University MIS 233 Fall 2026",
+    "author": {
+      "name": "Fatıma Sevde Türker (2024502066)"
+    },
+    "keywords": ["tamagotchi", "websocket", "rest", "csv", "telemetry", "ai", "mis233"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "version": "1.0.0",
+    "updated": "2026-12-12"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=10.0.0",
+    "plugins": []
+  }
+}

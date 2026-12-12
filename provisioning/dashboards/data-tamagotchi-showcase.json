@@ -1,0 +1,235 @@
+{
+  "uid": "data-tamagotchi-showcase",
+  "title": "Data Tamagotchi — Affective Observability Showcase (Fatıma Sevde Türker)",
+  "description": "MIS 233.01 Advanced Web Development Final Project — Boğaziçi University, Fall 2026",
+  "tags": ["tamagotchi", "mis233", "ai", "websocket", "grafana-plugin"],
+  "timezone": "browser",
+  "schemaVersion": 40,
+  "version": 1,
+  "refresh": "10s",
+  "editable": true,
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "sevde-datatamagotchi-panel",
+      "title": "Live WebSocket Companion (Auto-Cycling Showcase)",
+      "gridPos": { "h": 11, "w": 14, "x": 0, "y": 0 },
+      "datasource": {
+        "type": "sevde-datatamagotchi-datasource",
+        "uid": "tamagotchi-ds-uid"
+      },
+      "options": {
+        "petName": "Bosphorus Bot",
+        "characterMode": "cyber-pet",
+        "themeAccent": "ocean",
+        "stressThreshold": 70,
+        "crisisThreshold": 90,
+        "stagnationWindow": 8,
+        "unit": "%",
+        "enableAi": true,
+        "aiSensitivity": 1.0,
+        "showSparkline": true,
+        "showThoughtBubble": true,
+        "showXaiControls": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "mode": "websocket",
+          "scenario": "showcase",
+          "metric": "cpu_load_pct",
+          "outputFormat": "time_series",
+          "pointCount": 40,
+          "intervalMs": 1000,
+          "simulateError": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "sevde-datatamagotchi-vitals-panel",
+      "title": "Companion Vitals & AI Anomaly Timeline (Additional Panel)",
+      "gridPos": { "h": 11, "w": 10, "x": 14, "y": 0 },
+      "datasource": {
+        "type": "sevde-datatamagotchi-datasource",
+        "uid": "tamagotchi-ds-uid"
+      },
+      "options": {
+        "titleLabel": "Live Affective Vitals & AI Anomaly Timeline",
+        "stressThreshold": 70,
+        "crisisThreshold": 90,
+        "stagnationWindow": 8,
+        "aiSensitivity": 1.0,
+        "unit": "%"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "mode": "websocket",
+          "scenario": "showcase",
+          "metric": "cpu_load_pct",
+          "outputFormat": "time_series",
+          "pointCount": 40,
+          "intervalMs": 1000,
+          "simulateError": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "sevde-datatamagotchi-panel",
+      "title": "REST JSON — Concept Drift & Proactive AI Forecast",
+      "gridPos": { "h": 9, "w": 8, "x": 0, "y": 11 },
+      "datasource": {
+        "type": "sevde-datatamagotchi-datasource",
+        "uid": "tamagotchi-ds-uid"
+      },
+      "options": {
+        "petName": "Drift Spirit",
+        "characterMode": "pixel-blob",
+        "themeAccent": "violet",
+        "stressThreshold": 70,
+        "crisisThreshold": 90,
+        "stagnationWindow": 8,
+        "unit": "%",
+        "enableAi": true,
+        "aiSensitivity": 1.1,
+        "showSparkline": true,
+        "showThoughtBubble": true,
+        "showXaiControls": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "mode": "rest-json",
+          "scenario": "drift",
+          "metric": "memory_pressure_pct",
+          "outputFormat": "time_series",
+          "pointCount": 32,
+          "intervalMs": 1000,
+          "simulateError": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "sevde-datatamagotchi-panel",
+      "title": "REST CSV — Sudden Spike Sentinel",
+      "gridPos": { "h": 9, "w": 8, "x": 8, "y": 11 },
+      "datasource": {
+        "type": "sevde-datatamagotchi-datasource",
+        "uid": "tamagotchi-ds-uid"
+      },
+      "options": {
+        "petName": "Circuit Cat",
+        "characterMode": "circuit-cat",
+        "themeAccent": "emerald",
+        "stressThreshold": 75,
+        "crisisThreshold": 92,
+        "stagnationWindow": 8,
+        "unit": "ms",
+        "enableAi": true,
+        "aiSensitivity": 1.2,
+        "showSparkline": true,
+        "showThoughtBubble": true,
+        "showXaiControls": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "mode": "rest-csv",
+          "scenario": "spike",
+          "metric": "api_latency_ms",
+          "outputFormat": "time_series",
+          "pointCount": 36,
+          "intervalMs": 1000,
+          "simulateError": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "sevde-datatamagotchi-panel",
+      "title": "Built-in Simulator — Flatline Sleep (Shannon Entropy)",
+      "gridPos": { "h": 9, "w": 8, "x": 16, "y": 11 },
+      "datasource": {
+        "type": "sevde-datatamagotchi-datasource",
+        "uid": "tamagotchi-ds-uid"
+      },
+      "options": {
+        "petName": "Sleepy Sensor",
+        "characterMode": "cyber-pet",
+        "themeAccent": "amber",
+        "stressThreshold": 70,
+        "crisisThreshold": 90,
+        "stagnationWindow": 8,
+        "unit": "%",
+        "enableAi": true,
+        "aiSensitivity": 1.0,
+        "showSparkline": true,
+        "showThoughtBubble": true,
+        "showXaiControls": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "mode": "simulator",
+          "scenario": "flatline",
+          "metric": "sensor_temp_c",
+          "outputFormat": "time_series",
+          "pointCount": 30,
+          "intervalMs": 1000,
+          "simulateError": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Native Grafana Time Series (via Custom WebSocket Data Source)",
+      "gridPos": { "h": 7, "w": 14, "x": 0, "y": 20 },
+      "datasource": {
+        "type": "sevde-datatamagotchi-datasource",
+        "uid": "tamagotchi-ds-uid"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "mode": "websocket",
+          "scenario": "showcase",
+          "metric": "cpu_load_pct",
+          "outputFormat": "time_series",
+          "pointCount": 40,
+          "intervalMs": 1000,
+          "simulateError": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Native Grafana Table View (via Custom REST CSV Data Source)",
+      "gridPos": { "h": 7, "w": 10, "x": 14, "y": 20 },
+      "datasource": {
+        "type": "sevde-datatamagotchi-datasource",
+        "uid": "tamagotchi-ds-uid"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "mode": "rest-csv",
+          "scenario": "normal",
+          "metric": "cpu_load_pct",
+          "outputFormat": "table",
+          "pointCount": 20,
+          "intervalMs": 1000,
+          "simulateError": false
+        }
+      ]
+    }
+  ]
+}

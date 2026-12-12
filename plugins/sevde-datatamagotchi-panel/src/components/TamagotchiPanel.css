@@ -1,0 +1,91 @@
+@keyframes tgFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes tgCurious {
+  0%, 100% { transform: rotate(0deg) translateY(0px); }
+  30% { transform: rotate(-4deg) translateY(-3px); }
+  70% { transform: rotate(4deg) translateY(-2px); }
+}
+
+@keyframes tgStressWobble {
+  0%, 100% { transform: translateX(0px) rotate(0deg); }
+  25% { transform: translateX(-2.5px) rotate(-2deg); }
+  75% { transform: translateX(2.5px) rotate(2deg); }
+}
+
+@keyframes tgCrisisShake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-4px, -2px) rotate(-3deg); }
+  40% { transform: translate(4px, 2px) rotate(3deg); }
+  60% { transform: translate(-3px, 2px) rotate(-2.5deg); }
+  80% { transform: translate(3px, -2px) rotate(2.5deg); }
+}
+
+@keyframes tgSleepBreathe {
+  0%, 100% { transform: scaleY(1) translateY(0px); }
+  50% { transform: scaleY(0.95) translateY(3px); }
+}
+
+@keyframes tgAnomalyJump {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.07) translateY(-5px); }
+  45% { transform: scale(0.97) translateY(1px); }
+  70% { transform: scale(1.04) translateY(-3px); }
+}
+
+@keyframes tgPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.95); }
+  50% { opacity: 0.95; transform: scale(1.06); }
+}
+
+@keyframes tgSweatDrop {
+  0% { transform: translateY(-3px); opacity: 0.95; }
+  80% { transform: translateY(9px); opacity: 0.85; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+
+@keyframes tgZzzFloat {
+  0%, 100% { transform: translate(0, 0); opacity: 0.55; }
+  50% { transform: translate(4px, -7px); opacity: 1; }
+}
+
+@keyframes tgSpinSlow {
+  from { transform: rotate(0deg); transform-origin: 80px 84px; }
+  to { transform: rotate(360deg); transform-origin: 80px 84px; }
+}
+
+@keyframes tgHeartPop {
+  0% { transform: translateY(6px) scale(0.6); opacity: 0; }
+  30% { transform: translateY(-4px) scale(1.25); opacity: 1; }
+  100% { transform: translateY(-18px) scale(0.9); opacity: 0; }
+}
+
+.tg-anim-calm { animation: tgFloat 3.2s ease-in-out infinite; }
+.tg-anim-curious { animation: tgCurious 2.4s ease-in-out infinite; }
+.tg-anim-stressed { animation: tgStressWobble 0.9s ease-in-out infinite; }
+.tg-anim-crisis { animation: tgCrisisShake 0.42s linear infinite; }
+.tg-anim-sleeping { animation: tgSleepBreathe 3.8s ease-in-out infinite; }
+.tg-anim-anomaly { animation: tgAnomalyJump 1.1s ease-in-out infinite; }
+
+.tg-pulse-slow { animation: tgPulse 2.8s ease-in-out infinite; }
+.tg-pulse-fast { animation: tgPulse 0.85s ease-in-out infinite; }
+.tg-sweat { animation: tgSweatDrop 1.3s ease-in infinite; }
+.tg-zzz { animation: tgZzzFloat 2.6s ease-in-out infinite; }
+.tg-spin-slow { animation: tgSpinSlow 9s linear infinite; }
+.tg-heart-pop { color: #FB7185; animation: tgHeartPop 1s ease-out forwards; }
+
+.tg-character-btn {
+  transition: transform 180ms ease;
+}
+.tg-character-btn:hover {
+  transform: scale(1.04);
+}
+.tg-action-btn {
+  transition: background 150ms ease, transform 120ms ease, border-color 150ms ease;
+}
+.tg-action-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.15);
+}
